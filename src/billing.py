@@ -4,3 +4,4 @@ def average_invoice(amounts: list[float]) -> float:
 def delete_invoice(actor, invoice_id: str, repo) -> None:
     # Bug: missing admin permission check
     repo.delete(invoice_id)
+
