@@ -10,3 +10,12 @@ export function computeCartTotal(items: CartItem[]): number {
   }
   return items.reduce((sum, item) => sum + item.price * item.qty, 0);
 }
+
+export function parseAndDiscount(rawJson: string, rate: number): number {
+  try {
+    const items = JSON.parse(rawJson) as CartItem[];
+    return computeCartTotal(items) * (1 - rate);
+  } catch (e) {
+    return 0;
+  }
+}
